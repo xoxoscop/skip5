@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YouTube Video</title>
+<title>My YouTube Videos</title>
 
 <style>
 * {
@@ -13,23 +13,35 @@
 
 body {
     margin: 0;
+    padding: 20px;
     background: #000;
     font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 .container {
-    width: 90%;
-    max-width: 900px;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
 }
 
 .video-box {
-    position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
+    background: #111;
+    border-radius: 8px;
+    overflow: hidden;
 }
 
 iframe {
@@ -38,31 +50,10 @@ iframe {
     border: none;
 }
 
-#skipBtn {
-    position: absolute;
-    right: 15px;
-    bottom: 20px;
-    padding: 13px 25px;
-    background: #ffffff;
-    color: #111111;
-    border: 2px solid #ffffff;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.4);
-    transition: 0.2s ease;
-}
-
-#skipBtn:disabled {
-    background: #eeeeee;
-    color: #555555;
-    cursor: not-allowed;
-}
-
-#skipBtn:not(:disabled):hover {
-    background: #f0f0f0;
-    transform: scale(1.06);
+@media (max-width: 600px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
@@ -70,43 +61,45 @@ iframe {
 <body>
 
 <div class="container">
-    <div class="video-box">
 
+<h2>Featured Videos</h2>
+
+<div class="video-grid">
+
+    <div class="video-box">
         <iframe
             src="https://www.youtube.com/embed/nzMRajwX-sE?autoplay=1&mute=1"
             allow="autoplay; encrypted-media; picture-in-picture"
             allowfullscreen>
         </iframe>
-
-        <button id="skipBtn" disabled>
-            Skip in 5 seconds
-        </button>
-
     </div>
+
+    <div class="video-box">
+        <iframe
+            src="https://www.youtube.com/embed/vUkoeDGN2nY?autoplay=1&mute=1"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="video-box">
+        <iframe
+            src="https://www.youtube.com/embed/vUkoeDGN2nY?autoplay=1&mute=1"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="video-box">
+        <iframe
+            src="https://www.youtube.com/embed/vUkoeDGN2nY?autoplay=1&mute=1"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+
 </div>
-
-<script>
-let countdown = 5;
-const skipBtn = document.getElementById("skipBtn");
-
-const timer = setInterval(() => {
-    countdown--;
-
-    if (countdown > 0) {
-        skipBtn.textContent = "Skip in " + countdown + " seconds";
-    } else {
-        clearInterval(timer);
-        skipBtn.disabled = false;
-        skipBtn.textContent = "SKIP VIDEO »";
-    }
-}, 1000);
-
-skipBtn.addEventListener("click", () => {
-    if (!skipBtn.disabled) {
-        window.location.href = "https://smmscoop.com/";
-    }
-});
-</script>
+</div>
 
 </body>
 </html>
