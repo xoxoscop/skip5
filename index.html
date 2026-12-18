@@ -101,5 +101,18 @@ iframe {
 </div>
 </div>
 
+<script>
+// Capture traffic source from URL
+const params = new URLSearchParams(window.location.search);
+
+const trafficSource = params.get("source") || "direct";
+
+// Store traffic source in browser session
+sessionStorage.setItem("traffic_source", trafficSource);
+
+// Display source for testing
+console.log("Traffic Source:", trafficSource);
+</script>
+
 </body>
 </html>
