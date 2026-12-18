@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Video</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: #000;
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 900px;
+        text-align: center;
+    }
+
+    .video-box {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    #skipBtn {
+        position: absolute;
+        bottom: 20px;
+        right: 15px;
+        padding: 12px 22px;
+        background: rgba(0,0,0,0.8);
+        color: white;
+        border: 1px solid white;
+        border-radius: 4px;
+        font-size: 15px;
+        cursor: pointer;
+        display: none;
+    }
+
+    #skipBtn:disabled {
+        opacity: 0.8;
+        cursor: not-allowed;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="video-box">
+
+        <iframe
+            id="youtubePlayer"
+            src="https://www.youtube.com/embed/nzMRajwX-sE?autoplay=1&mute=1&enablejsapi=1"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+
+        <button id="skipBtn" disabled>
+            Skip in 5 seconds
+        </button>
+
+    </div>
+</div>
+
+<script>
+    const skipBtn = document.getElementById("skipBtn");
+
+    let countdown = 5;
+
+    skipBtn.style.display = "block";
+
+    const timer = setInterval(() => {
+        countdown--;
+
+        if (countdown > 0) {
+            skipBtn.textContent = "Skip in " + countdown + " seconds";
+        } else {
+            clearInterval(timer);
+            skipBtn.disabled = false;
+            skipBtn.textContent = "Skip Video »";
+        }
+
+    }, 1000);
+
+    skipBtn.addEventListener("click", function() {
+        if (!skipBtn.disabled) {
+            window.location.href = "https://smmscoop.com/";
+        }
+    });
+</script>
+
+</body>
+</html>
